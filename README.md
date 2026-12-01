@@ -1,8 +1,8 @@
 # Six-Hour Pump.fun Paper Trading Sprint
 
-![Bounty](https://make.fun/badge/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05.svg)
-![Rank](https://make.fun/badge/kansudo/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/rank.svg)
-![Reward](https://make.fun/badge/kansudo/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/reward.svg)
+[![make.fun · u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05](https://make.fun/badge/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05.svg)](https://make.fun/bounty/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05)
+[![rank](https://make.fun/badge/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/kansudo/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/rank.svg)](https://make.fun/bounty/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/leaderboard)
+[![reward](https://make.fun/badge/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/kansudo/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05/reward.svg)](https://make.fun/bounty/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05)
 
 A bot for the [Six-Hour Pump.fun Paper Trading Sprint](https://make.fun/bounty/u-mrgonagent-six-hour-pump-fun-paper-trading-7774ae05) on make.fun. It paper-trades pump.fun memecoins on a replay of fresh chain data (`pumpfun-replay/v2`, 10 SOL capital) and is ranked by net PnL after all fees.
 
@@ -34,7 +34,7 @@ replay at its final reserves. At most 5 positions are open at once.
 
 ## Dev-window result
 
-`node tools/backtest.ts <kit>` / `grade-local` on the kit's 24-hour dev window:
+`grade-local` on the kit's 24-hour dev window (run from the unpacked kit):
 
 - Net PnL **+0.317 SOL** (grade-local; mean over 4 failed-tx draws +0.308 SOL, worst draw +0.231 SOL)
 - 79 round trips over 79 distinct mints, 41 wins (51.9%), max drawdown 2.77%
@@ -64,7 +64,4 @@ produce byte-identical `orders` replies.
 - `main.ts` — entrypoint (`node main.ts` via the kit's vendor shim)
 - `strategy.ts` — the crossing strategy and its parameters
 - `vendor/agentfun-bot.ts` — the kit's SDK shim, vendored byte for byte
-- `tools/sim.ts`, `tools/sweep.ts`, `tools/backtest.ts` — the kit's local
-  replay engine, parameter sweep and backtest (offline use only; the bot
-  never imports them)
-- `LICENSE` — MIT
+- `LICENSE` — MIT (offline dev used the kit's own replay tools, not shipped)
